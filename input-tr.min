@@ -1,0 +1,163 @@
+// 1..5 toplamı, döngü ve koşullu çıktı örnekleri
+tanım toplam = 0;
+tanım i = 1;
+
+( i <= 5 ) doğruyken {
+  toplam = toplam + i;
+  i = i + 1;
+}
+yaz toplam;    // 15
+
+// DÜZELTME 1: j değişkenini tanımladık ve adım yerine işlemi yazdık
+tanım j = 0;
+dön ( j = 1, j < 6, j = j + 2 ) {
+  toplam = toplam + j;
+}
+yaz toplam;    // 24
+
+eğer (toplam == 24 && !(toplam < 10)) ise {
+  yaz doğru;
+} değilse {
+  yaz yanlış;
+}
+
+// ---------------------- TEST 1: Aritmetik ve operator önceliği ----------------------
+tanım a = 10;
+tanım b = 3;
+tanım c = a + b * 2;        // 16
+tanım d = (a + b) * 2;      // 26
+tanım e = a - b - 1;        // 6
+tanım f = -5 + 2 * 3;       // 1
+tanım g = 10 % 4;           // 2
+
+yaz c;
+yaz d;
+yaz e;
+yaz f;
+yaz g;
+
+// ---------------------- TEST 2: Karşılaştırma ve mantık ----------------------
+tanım x = 5;
+tanım y = 8;
+
+tanım sonuc1 = x < y;                 // doğru
+tanım sonuc2 = x > y;                 // yanlış
+tanım sonuc3 = x <= 5;                // doğru
+tanım sonuc4 = y >= 10;               // yanlış
+tanım sonuc5 = (x < y) && (x == 5);   // doğru
+tanım sonuc6 = (x > y) || (y == 8);   // doğru
+tanım sonuc7 = !(x > y);              // doğru
+
+yaz sonuc1;
+yaz sonuc2;
+yaz sonuc3;
+yaz sonuc4;
+yaz sonuc5;
+yaz sonuc6;
+yaz sonuc7;
+
+// ---------------------- TEST 3: Türkçe karakterli değişken isimleri ----------------------
+tanım öğrenci = 7;
+tanım sınıfNo = 3;
+tanım öğrenci_sınıf = öğrenci * 10 + sınıfNo;   // 73
+yaz öğrenci_sınıf;
+
+// ---------------------- TEST 4: İç içe while döngüleri ----------------------
+tanım i2 = 1;
+tanım j2 = 1;
+tanım toplam2 = 0;
+
+( i2 <= 3 ) doğruyken {
+  j2 = 1;
+  ( j2 <= 2 ) doğruyken {
+    toplam2 = toplam2 + i2 * j2;
+    j2 = j2 + 1;
+  }
+  i2 = i2 + 1;
+}
+yaz toplam2;   // 18
+
+// ---------------------- TEST 5: For + if kombinasyonu ----------------------
+tanım k = 0;
+tanım t = 0; // DÜZELTME 2: Döngü değişkenini önce tanımladık
+
+// DÜZELTME 3: "adım = 3" yerine "t = t + 3" yazdık
+dön ( t = 0, t < 10, t = t + 3 ) {
+  k = k + t;            // 0 + 3 + 6 + 9 = 18
+}
+yaz k;    // 18
+
+eğer (k == 18) ise {
+  yaz doğru;
+} değilse {
+  yaz yanlış;
+}
+
+// ---------------------- TEST 6: Boolean değişkenler ve !, &&, || ----------------------
+tanım b1 = doğru;
+tanım b2 = yanlış;
+tanım b3 = !(b1 && b2);          // doğru
+tanım b4 = b1 && !b2;            // doğru
+tanım b5 = b1 || b2;             // doğru
+tanım b6 = !b1 || b2;            // yanlış
+
+yaz b1;
+yaz b2;
+yaz b3;
+yaz b4;
+yaz b5;
+yaz b6;
+
+// ---------------------- TEST 7: Scope ve gölge değişkenler ----------------------
+tanım deger = 5;
+yaz deger;      // 5
+
+{
+  tanım deger = 10;
+  tanım icToplam = deger + 1;  // 11
+  yaz deger;        // 10
+  yaz icToplam;     // 11
+}
+
+yaz deger;      // 5 (dıştaki scope'taki deger)
+
+// ---------------------- TEST 8: 5! hesaplama ----------------------
+tanım n = 5;
+tanım fakt = 1;
+
+( n > 1 ) doğruyken {
+  fakt = fakt * n;
+  n = n - 1;
+}
+
+yaz fakt;   // 120
+
+// ---------------------- TEST 9: 1..10 arası çift ve tek toplamları ----------------------
+tanım tekToplam = 0;
+tanım ciftToplam = 0;
+tanım s = 0; // DÜZELTME 4: s değişkenini tanımladık
+
+// DÜZELTME 5: "adım = 1" yerine "s = s + 1" yazdık
+dön ( s = 1, s <= 10, s = s + 1 ) {
+  eğer ( (s % 2) == 0 ) ise {
+    ciftToplam = ciftToplam + s;
+  } değilse {
+    tekToplam = tekToplam + s;
+  }
+}
+
+yaz tekToplam;   // 25
+yaz ciftToplam;  // 30
+
+// ---------------------- TEST 10: Ağır mantık kombinasyonları ----------------------
+tanım p = doğru;
+tanım q = yanlış;
+tanım r = doğru;
+
+tanım m1 = (p && q) || (!p && r);
+tanım m2 = !(p || q) && r;
+tanım m3 = (p && !q && r) || (!p && (q || r));
+
+yaz m1;   // yanlış
+yaz m2;   // yanlış
+yaz m3;   // doğru

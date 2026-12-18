@@ -1,0 +1,21 @@
+tanım toplam = 0;
+tanım i = 1;
+tanım j = 0;  // <--- BU SATIR ÇOK ÖNEMLİ, EN ÜSTTE OLMALI!
+
+( i <= 5 ) doğruyken {
+  toplam = toplam + i;
+  i = i + 1;
+}
+yaz toplam;    // 15
+
+// Virgüllü ve j'yi artıran döngü
+dön ( j = 1, j < 6, j = j + 2 ) {
+  toplam = toplam + j;
+}
+yaz toplam;    // 24
+
+eğer (toplam == 24 && !(toplam < 10)) ise {
+  yaz doğru;
+} değilse {
+  yaz yanlış;
+}
